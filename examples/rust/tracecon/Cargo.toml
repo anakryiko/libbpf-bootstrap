@@ -4,7 +4,7 @@ version = "0.1.0"
 authors = ["Magnus Kulke <mkulke@gmail.com>"]
 edition = "2021"
 license = "GPL-2.0 OR BSD-3-Clause"
-rust-version = "1.71"
+rust-version = "1.89"
 
 [dependencies]
 anyhow = "1.0"
@@ -16,4 +16,4 @@ object = "0.36"
 plain = "0.2"
 
 [build-dependencies]
-libbpf-cargo = "0.24"
+libbpf-cargo = "0.28"

@@ -8,5 +8,6 @@ updates:
     directory: examples/rust/
     allow:
       - dependency-name: libbpf-rs
+      - dependency-name: libbpf-cargo
     schedule:
       interval: daily

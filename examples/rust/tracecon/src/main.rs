@@ -88,9 +88,9 @@ fn main() -> Result<()> {
 
     bump_memlock_rlimit()?;
     let mut open_object = MaybeUninit::uninit();
-    let open_skel = skel_builder.open(&mut open_object)?;
+    let mut open_skel = skel_builder.open(&mut open_object)?;
     if let Some(pid) = opts.pid {
-        open_skel.maps.rodata_data.target_pid = pid;
+        open_skel.maps.rodata_data.as_mut().unwrap().target_pid = pid;
     }
     let skel = open_skel.load()?;
     let address = get_symbol_address(&opts.glibc, "getaddrinfo")?;
