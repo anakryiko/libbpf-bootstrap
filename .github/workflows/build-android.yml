@@ -28,6 +28,13 @@ jobs:
           build-essential clang llvm zlib1g-dev libc++-dev libc++abi-dev \
           sudo \
           && sudo apt-get -y clean
+    - name: Download libcap for xmake
+      run: |
+        mkdir -p ~/xmake-pkgs
+        curl -fsSL --connect-timeout 20 --retry 5 --retry-all-errors --retry-delay 5 \
+          -o ~/xmake-pkgs/libcap-2.27.tar.xz \
+          https://cdn.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-2.27.tar.xz
+        xmake g --pkg_searchdirs="$HOME/xmake-pkgs"
     - name: Build xmake android examples/c
       env:
         XMAKE_DOWNLOADER: curl
